@@ -622,6 +622,81 @@ nav.top .links a.tab{font:700 21px/1 var(--mono);color:var(--ink);text-decoratio
 .pxs img{display:block;height:40px;width:auto;pointer-events:none;-webkit-user-drag:none}
 .ed-tray button{width:auto;min-width:44px;transition:transform .2s}.ed-tray button:hover{transform:rotate(-8deg) scale(1.1)}
 .ed-sticker img{height:54px}
+/* ===== mobile only (≤760px) — desktop untouched ===== */
+@media(max-width:760px){
+ html,body{overflow-x:clip!important;max-width:100%}
+ .wrap{padding-left:14px!important;padding-right:44px!important}
+ .g{--dx:0px!important}
+ /* index: one vertical column of paper tabs on the right edge, always visible */
+ nav.top .wrap{padding:0 0 0 10px!important}
+ #navLogo{margin-top:8px;padding:4px 7px}
+ #navLogo img{height:calc(20px * var(--s,1))!important}
+ #navLogo{transition:opacity .3s}nav.top.solid #navLogo{opacity:0;pointer-events:none!important}
+ #start .decor{width:44px!important;top:-28px!important;right:2%!important}
+ nav.top .links{position:fixed!important;right:0;top:50%;transform:translateY(-50%);flex-direction:column!important;gap:3px!important;max-width:none!important;overflow:visible!important;margin:0!important;z-index:60}
+ nav.top .links a.tab{writing-mode:vertical-rl;font:700 11px/1 var(--mono)!important;padding:10px 6px 10px 8px!important;min-height:0;width:auto;border-radius:8px 0 0 8px;transform:translateX(5px)!important;box-shadow:-4px 4px 10px -6px rgba(28,27,25,.45),inset 2px 0 0 rgba(28,27,25,.06);letter-spacing:.02em;white-space:nowrap}
+ nav.top .links a.tab.active{transform:translateX(0)!important}
+ nav.top .links a.tab::after{left:auto;right:auto;top:8px;bottom:8px;left:3px;width:2px;height:auto;background:repeating-linear-gradient(180deg,rgba(28,27,25,.25) 0 4px,transparent 4px 7px)}
+ nav.top .links a.tab.go::after{background:repeating-linear-gradient(180deg,rgba(255,255,255,.5) 0 4px,transparent 4px 7px)}
+ nav.top .links a.tab.active::before{left:auto;right:3px;top:8px;bottom:8px;width:6px;height:auto}
+ /* hero */
+ .hero{padding-top:70px}
+ .hero-copy{padding:0}
+ /* shorts: everything vertical, no sideways scroll */
+ #shorts{height:auto!important}#shorts .stage{position:static!important;height:auto!important;padding:60px 0!important;overflow:visible!important}
+ .hrow{flex-direction:column!important;align-items:center;overflow:visible!important;transform:none!important;gap:46px!important;padding:0 44px 0 14px!important;scroll-snap-type:none!important}
+ .hintro{width:100%!important;align-self:flex-start}
+ .short{width:min(260px,74vw)!important}
+ .short:nth-of-type(odd){align-self:flex-start;margin-left:6%}.short:nth-of-type(even){align-self:flex-end;margin-right:4%}
+ /* how: picture, text, picture, text */
+ .mgrid{grid-template-columns:minmax(0,1fr)!important;row-gap:22px!important}
+ .mgrid>:nth-child(1){order:1}.mgrid>:nth-child(2){order:2}.mgrid>:nth-child(4){order:3}.mgrid>:nth-child(3){order:4}.mgrid>:nth-child(5){order:5}.mgrid>:nth-child(6){order:6}
+ .mimg,.mimg.up{margin:0!important;width:100%!important}
+ .mstep{align-self:start!important;padding:0 0 18px!important;max-width:none}
+ /* print & fold: not pinned, folds as you scroll past it */
+ #fold{height:auto!important}#fold .stage{position:static!important;height:auto!important;overflow:visible!important;padding:70px 0}
+ .foldrow{grid-template-columns:minmax(0,1fr)!important}
+ .desk{padding:16px;min-height:0}
+ #fold .sheet{width:100%}
+ #fold .decor{width:84px!important}
+ #fold .pola{width:min(220px,70%)!important}
+ .steps4,.steps4.hand{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:12px}
+ .steps4.hand div{font-size:14px!important}
+ /* shelf */
+ .cases{flex-wrap:wrap;justify-content:center!important;overflow:visible!important;min-height:0;gap:5px 5px;padding:20px 6px 0}
+ .case{width:42px!important;height:290px!important}
+ .zine{width:100%!important}
+ .libcard{padding:20px 16px 16px!important}
+ /* add-ons */
+ .bento{grid-template-columns:minmax(0,1fr)!important}
+ /* scattered stickers: small, left edge only, no washi */
+ .scat{--w:40px!important;left:2px!important;right:auto!important}
+ .scat.washi{display:none}
+ .endword{font-size:revert}
+ /* DIY editor */
+ .editor .win-bar{height:auto;flex-wrap:wrap;padding:8px 10px;row-gap:8px}
+ .editor .ed-actions{margin-left:0;width:100%;justify-content:flex-start}
+ .ed-body{grid-template-columns:minmax(0,1fr)!important}
+ .ed-side{padding:12px 10px}
+ .thumbs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible!important;padding:0!important;gap:6px}
+ .thumb{width:auto!important}
+ .ed-note{display:none}
+ .ed-main{padding:12px 10px 16px}
+ .ed-tray{gap:4px}.ed-tray>span:last-child{flex-basis:100%;font-size:11px}
+ .pxs img{height:30px}
+ .ed-tray button{min-width:38px;height:40px}
+ .sheetwrap{overflow:visible!important;padding:0!important;margin:16px 0 10px}
+ .ed-sheet{min-width:0!important;aspect-ratio:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;padding:12px;gap:8px}
+ .ed-sheet::after{display:none}
+ .ed-sheet>.ed-pn{aspect-ratio:74/105}
+ .ed-sheet>.ed-pn:nth-child(1){order:5}.ed-sheet>.ed-pn:nth-child(2){order:4}.ed-sheet>.ed-pn:nth-child(3){order:3}.ed-sheet>.ed-pn:nth-child(4){order:2}.ed-sheet>.ed-pn:nth-child(5){order:6}.ed-sheet>.ed-pn:nth-child(6){order:7}.ed-sheet>.ed-pn:nth-child(7){order:8}.ed-sheet>.ed-pn:nth-child(8){order:1}
+ .ed-tools{width:100%}.ed-hint{max-width:none;flex-basis:100%;text-align:center;padding:4px 6px}
+ .ed-layouts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible!important;padding:10px;gap:6px}
+ .lay{width:auto!important;padding:8px 2px 6px;font-size:10px}.lay svg{width:30px;height:40px}
+ .fm-stage{padding:30px 10px;min-height:0}
+ .fold-modal{padding:10px}
+ footer .wrap{padding-right:44px!important}
+}
 </style>
 </head>
 <body class="is-loading">
@@ -905,6 +980,7 @@ const spEls = $$('#spread .sp-el'), hSteps = $$('#hsteps li');
 const nav = $('#nav'), heroGrid = $('#heroGrid'), steps = $$('.step');
 const sheet = $('#sheet'), halfT = $('#halfT'), halfB = $('#halfB'), foldProg = $('#foldProg'), steps4 = $$('#steps4 div');
 const hrow = $('#hrow'), wide = () => innerWidth > 900;
+const MOBQ = matchMedia('(max-width:760px)');
 const sec = (id) => { const el = document.getElementById(id); const r = el.getBoundingClientRect(); return clamp(-r.top / (el.offsetHeight - innerHeight)); };
 const lerp = (a, b, t) => a + (b - a) * t, seg = (p, a, b) => clamp((p - a) / (b - a));
 let ticking = false;
@@ -920,7 +996,7 @@ const frame = () => {
   // stacked steps shrink as the next one covers them
   steps.forEach((s, i) => { const next = steps[i + 1]; if (!next) return; const d = next.getBoundingClientRect().top - s.getBoundingClientRect().top; const t = clamp(1 - d / s.offsetHeight); s.style.transform = RM ? '' : `scale(${1 - t * .06})`; s.style.filter = `brightness(${1 - t * .08})`; });
   // fold scrub
-  const p = sec('fold');
+  const p = MOBQ.matches ? (() => { const r = sheet.getBoundingClientRect(); return clamp((innerHeight * .5 - r.top) / (innerHeight * .5)); })() : sec('fold');
   const a = seg(p, .08, .4), b = seg(p, .45, .75), c = seg(p, .8, 1);
   halfT.style.transform = `rotateX(${-a * 178}deg)`;
   halfB.style.transform = `translateZ(0)`;
