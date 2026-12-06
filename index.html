@@ -637,6 +637,9 @@ nav.top .links a.tab{font:700 21px/1 var(--mono);color:var(--ink);text-decoratio
 .zb::after{background:linear-gradient(270deg,rgba(28,27,25,.18),transparent 14%)}
 .zbase .zf{box-shadow:0 0 0 1px rgba(28,27,25,.08),0 18px 30px -16px rgba(28,27,25,.55)}
 #zl1 .zf{box-shadow:0 0 0 1px rgba(28,27,25,.08),0 18px 30px -16px rgba(28,27,25,.55)}
+html{overflow-x:clip}
+/* keep each sentence on one line where there is room */
+@media(min-width:761px){.nowrapl{max-width:none!important;white-space:pre!important}}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
 @media(max-width:760px){
  html,body{overflow-x:clip!important;max-width:100%}
@@ -823,8 +826,8 @@ held them again?</p></div>
 
 <div class="rip kraftrip" aria-hidden="true"></div>
 <section class="band" id="shelf"><div class="wrap">
-<h2 class="scrap" style="margin:10px 0 14px;display:inline-block;transform:rotate(-1deg)">Pull one off the shelf.</h2>
-<p style="max-width:60ch">One case per playthrough. Click a case and it unfolds right there into that game's zine. Every game has its own blueprint.</p>
+<h2 class="scrap" style="margin:10px 0 14px;display:inline-block;transform:rotate(-1deg)">Meet our zines.</h2>
+<p class="nowrapl">One case per playthrough. Click a case and it unfolds right there into that game's zine. Every game has its own blueprint.</p>
 <div class="shelf"><div class="rail"></div><div class="cases" id="cases"></div><div style="height:18px;background:#A9ADB4;box-shadow:0 4px 0 #8E9299"></div></div>
 <div id="shelfbar"></div>
 <p class="lab" style="margin-top:14px">Six example folios, made from real playthrough screenshots. Open one, then "View full sheet" to see the whole A4 blueprint.</p>
@@ -833,7 +836,7 @@ held them again?</p></div>
 <section class="band" id="products" style="padding-top:20px"><div class="wrap">
 <span class="lab" style="display:block">Add-ons</span>
 <h2 class="g" style="--dx:-120px;--dy:0px;margin-top:10px">Meet the premium <span class="ul">add-ons.<span class="scrib" data-scribble="underline" style="left:-2%;bottom:-.1em;width:104%;height:.3em"></span></span></h2>
-<p class="g" style="--dy:40px;margin-top:22px">The zine itself is free: print it at home, as many times as you like. But some stories deserve more than printer paper.</p>
+<p class="g nowrapl" style="--dy:40px;margin-top:22px">The zine itself is free: print it at home, as many times as you like. But some stories deserve more than printer paper.</p>
 <div class="bento">
 <div class="tile tk1 g" data-tilt data-snap style="--dx:-140px;--dy:80px"><span class="lab">The full kit</span><h3>Premium Kit</h3><p>The hardcover, sticker sheets, washi tape and polaroid frames, all in one box.</p><div class="ph slot" data-file="K06_premium-kit" data-kind="any" data-desc="Messy DIY desk flat lay · all goods · 4:3"></div></div>
 <div class="tile tk2 g" data-tilt data-snap style="--dx:-140px;--dy:80px"><span class="lab">Add-on</span><h3>Hardcover Edition</h3><p>Your 8 pages, bound in cloth. Palm-sized, with a ribbon bookmark.</p><div class="ph slot" data-file="K10_hardcover" data-kind="any" data-desc="Hardcover close-up · 4:3"></div></div>
