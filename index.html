@@ -622,6 +622,8 @@ nav.top .links a.tab{font:700 21px/1 var(--mono);color:var(--ink);text-decoratio
 .pxs img{display:block;height:40px;width:auto;pointer-events:none;-webkit-user-drag:none}
 .ed-tray button{width:auto;min-width:44px;transition:transform .2s}.ed-tray button:hover{transform:rotate(-8deg) scale(1.1)}
 .ed-sticker img{height:54px}
+/* editor: on screen pages read 1→8; Print & Fold preview keep the real imposition */
+.ed-sheet>.ed-pn:nth-child(1){order:5}.ed-sheet>.ed-pn:nth-child(2){order:4}.ed-sheet>.ed-pn:nth-child(3){order:3}.ed-sheet>.ed-pn:nth-child(4){order:2}.ed-sheet>.ed-pn:nth-child(5){order:6}.ed-sheet>.ed-pn:nth-child(6){order:7}.ed-sheet>.ed-pn:nth-child(7){order:8}.ed-sheet>.ed-pn:nth-child(8){order:1}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
 @media(max-width:760px){
  html,body{overflow-x:clip!important;max-width:100%}
@@ -689,7 +691,6 @@ nav.top .links a.tab{font:700 21px/1 var(--mono);color:var(--ink);text-decoratio
  .ed-sheet{min-width:0!important;aspect-ratio:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-template-rows:none!important;padding:12px;gap:8px}
  .ed-sheet::after{display:none}
  .ed-sheet>.ed-pn{aspect-ratio:74/105}
- .ed-sheet>.ed-pn:nth-child(1){order:5}.ed-sheet>.ed-pn:nth-child(2){order:4}.ed-sheet>.ed-pn:nth-child(3){order:3}.ed-sheet>.ed-pn:nth-child(4){order:2}.ed-sheet>.ed-pn:nth-child(5){order:6}.ed-sheet>.ed-pn:nth-child(6){order:7}.ed-sheet>.ed-pn:nth-child(7){order:8}.ed-sheet>.ed-pn:nth-child(8){order:1}
  .ed-tools{width:100%}.ed-hint{max-width:none;flex-basis:100%;text-align:center;padding:4px 6px}
  .ed-layouts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));overflow:visible!important;padding:10px;gap:6px}
  .lay{width:auto!important;padding:8px 2px 6px;font-size:10px}.lay svg{width:30px;height:40px}
@@ -866,7 +867,7 @@ Add stickers. Fold it. Print it.</p></div>
 <footer>
 <div class="mega" id="megaLogo" aria-label="PIXEL-8"></div>
 <p class="typed" id="typed" aria-label="Create your own 8-bit folio."><span id="typedText"></span><i class="caret" aria-hidden="true"></i></p>
-<div class="wrap" style="justify-content:center"><span>© 2026 PIXEL-8 · AI-Driven Storytelling final project</span></div>
+<div class="wrap" style="justify-content:center"><span>© 2026 PIXEL-8. All rights reserved.</span></div>
 </footer>
 
 <script>
