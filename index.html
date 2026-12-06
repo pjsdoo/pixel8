@@ -1026,8 +1026,8 @@ const frame = () => {
     const sc = 1 + (Math.max(1, Math.min(1.7, room)) - 1) * eio(seg(p, .44, .58));
     zbook.style.width = W + 'px'; zbook.style.height = H + 'px'; zbook.style.opacity = x;
     zbook.style.transform = `translate(${-75 + 25 * o1}%,-50%) scale(${sc})`;
-    zl1.style.transform = `translateZ(2px) rotateY(${-o1 * 179}deg)`;
-    zl2.style.transform = `translateZ(1px) rotateY(${-o2 * 178}deg)`; }
+    zl1.style.transform = `rotateY(${-o1 * 180}deg) translateZ(3px)`;
+    zl2.style.transform = `rotateY(${-o2 * 180}deg) translateZ(1.5px)`; }
   foldProg.style.width = (clamp(p / .86) * 100) + '%';
   const k = p < .04 ? 0 : p < .25 ? 1 : p < .48 ? 2 : 3;
   steps4.forEach((d, i) => d.classList.toggle('on', i === k));
