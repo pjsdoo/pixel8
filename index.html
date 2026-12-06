@@ -624,6 +624,19 @@ nav.top .links a.tab{font:700 21px/1 var(--mono);color:var(--ink);text-decoratio
 .ed-sticker img{height:54px}
 /* editor: on screen pages read 1→8; Print & Fold preview keep the real imposition */
 .ed-sheet>.ed-pn:nth-child(1){order:5}.ed-sheet>.ed-pn:nth-child(2){order:4}.ed-sheet>.ed-pn:nth-child(3){order:3}.ed-sheet>.ed-pn:nth-child(4){order:2}.ed-sheet>.ed-pn:nth-child(5){order:6}.ed-sheet>.ed-pn:nth-child(6){order:7}.ed-sheet>.ed-pn:nth-child(7){order:8}.ed-sheet>.ed-pn:nth-child(8){order:1}
+/* fold → booklet that opens like a book */
+#fold{height:440vh}
+.desk{position:relative}
+.zbook{position:absolute;left:50%;top:50%;transform-style:preserve-3d;pointer-events:none;opacity:0;will-change:transform}
+.zbase,.zleaf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center}
+.zf,.zb{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:#fff;box-shadow:0 0 0 1px rgba(28,27,25,.08)}
+.zf i,.zb i{position:absolute;inset:0;background-repeat:no-repeat;background-size:400% 200%}
+.zb{transform:rotateY(180deg)}
+.zf::after,.zb::after{content:"";position:absolute;inset:0;pointer-events:none}
+.zf::after{background:linear-gradient(90deg,rgba(28,27,25,.18),transparent 14%)}
+.zb::after{background:linear-gradient(270deg,rgba(28,27,25,.18),transparent 14%)}
+.zbase .zf{box-shadow:0 0 0 1px rgba(28,27,25,.08),0 18px 30px -16px rgba(28,27,25,.55)}
+#zl1 .zf{box-shadow:0 0 0 1px rgba(28,27,25,.08),0 18px 30px -16px rgba(28,27,25,.55)}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
 @media(max-width:760px){
  html,body{overflow-x:clip!important;max-width:100%}
@@ -657,6 +670,8 @@ nav.top .links a.tab{font:700 21px/1 var(--mono);color:var(--ink);text-decoratio
  .mstep{align-self:start!important;padding:0 0 18px!important;max-width:none}
  /* print & fold: not pinned, folds as you scroll past it */
  #fold{height:auto!important}#fold .stage{position:static!important;height:auto!important;overflow:visible!important;padding:70px 0}
+ .foldpin{height:230vh;position:relative}
+ .foldpin>.win{position:sticky;top:14vh;z-index:4}
  .foldrow{grid-template-columns:minmax(0,1fr)!important}
  .desk{padding:16px;min-height:0}
  #fold .sheet{width:100%}
@@ -789,16 +804,16 @@ held them again?</p></div>
 
 <section class="pin" id="fold"><div class="stage"><div class="wrap">
 <div class="foldrow">
-<div class="win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title"></span></div><div class="desk"><div class="sheet img" id="sheet">
+<div class="foldpin" id="foldpin"><div class="win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title"></span></div><div class="desk"><div class="sheet img" id="sheet">
 <div class="half t" id="halfT"><div>p.5<i></i></div><div>p.4<i></i></div><div>p.3<i></i></div><div>p.2<i></i></div></div>
 <div class="half b" id="halfB"><div>p.6<i></i></div><div>p.7<i></i></div><div>p.8<i></i></div><div style="background:#E7F0FE">p.1 cover<i style="outline:2px solid var(--blue);outline-offset:-6px"></i></div></div>
-</div></div></div>
+</div><div class="zbook" id="zbook" aria-hidden="true"><div class="zbase"><div class="zf" data-p="5"><i></i></div></div><div class="zleaf" id="zl2"><div class="zf" data-p="3"><i></i></div><div class="zb" data-p="4"><i></i></div></div><div class="zleaf" id="zl1"><div class="zf" data-p="1"><i></i></div><div class="zb" data-p="2"><i></i></div></div></div></div></div></div>
 <div>
 <img class="decor" src="media/letters/scissors.webp" alt="" style="width:120px;transform:rotate(-8deg);margin:0 0 8px -6px"><br><span class="lab">One sheet, eight pages, endless stories</span>
 <h2 style="margin:10px 0 16px;position:relative">Print it. Fold it. <span class="ownit">Own it.<span class="scrib in" data-scribble="circle" style="left:-10%;top:-22%;width:120%;height:144%"></span></span></h2>
 <p class="foldtext">Any home printer works. Print one A4 sheet, fold it, cut the centre slit, and it pops into a mini zine. Unfold it and it's a poster.</p>
 <div class="pola" style="width:min(240px,64%);margin:30px 0 30px 12px;transform:rotate(2deg)"><span class="tape"></span><div class="ph slot" data-file="K04_printer" data-kind="any" data-desc="Printer, sheet coming out · 4:3" style="height:150px"></div></div>
-<div class="steps4 hand" id="steps4"><div><b></b>print on A4</div><div><b></b>fold in half</div><div><b></b>fold into 8</div><div><b></b>pop into a zine!</div></div>
+<div class="steps4 hand" id="steps4"><div><b></b>print on A4</div><div><b></b>fold in half</div><div><b></b>fold into 8</div><div><b></b>open it like a book</div></div>
 <div class="prog hand"><i id="foldProg"></i></div>
 </div>
 </div>
@@ -980,6 +995,7 @@ const endLetters = 'CREATE YOUR OWN 8-BIT FOLIO.'.split('').map((ch, i) => {
 const spEls = $$('#spread .sp-el'), hSteps = $$('#hsteps li');
 const nav = $('#nav'), heroGrid = $('#heroGrid'), steps = $$('.step');
 const sheet = $('#sheet'), halfT = $('#halfT'), halfB = $('#halfB'), foldProg = $('#foldProg'), steps4 = $$('#steps4 div');
+const zbook = $('#zbook'), zl1 = $('#zl1'), zl2 = $('#zl2'), foldpin = $('#foldpin');
 const hrow = $('#hrow'), wide = () => innerWidth > 900;
 const MOBQ = matchMedia('(max-width:760px)');
 const sec = (id) => { const el = document.getElementById(id); const r = el.getBoundingClientRect(); return clamp(-r.top / (el.offsetHeight - innerHeight)); };
@@ -997,14 +1013,23 @@ const frame = () => {
   // stacked steps shrink as the next one covers them
   steps.forEach((s, i) => { const next = steps[i + 1]; if (!next) return; const d = next.getBoundingClientRect().top - s.getBoundingClientRect().top; const t = clamp(1 - d / s.offsetHeight); s.style.transform = RM ? '' : `scale(${1 - t * .06})`; s.style.filter = `brightness(${1 - t * .08})`; });
   // fold scrub
-  const p = MOBQ.matches ? (() => { const r = sheet.getBoundingClientRect(); return clamp((innerHeight * .5 - r.top) / (innerHeight * .5)); })() : sec('fold');
-  const a = seg(p, .08, .4), b = seg(p, .45, .75), c = seg(p, .8, 1);
+  const p = MOBQ.matches ? (() => { const r = foldpin.getBoundingClientRect(); return clamp((innerHeight * .14 - r.top) / Math.max(1, r.height - foldpin.firstElementChild.offsetHeight)); })() : sec('fold');
+  const eio = (t) => t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
+  const a = eio(seg(p, .04, .22)), b = eio(seg(p, .25, .4)), x = seg(p, .4, .48), o1 = eio(seg(p, .5, .66)), o2 = eio(seg(p, .7, .84));
   halfT.style.transform = `rotateX(${-a * 178}deg)`;
   halfB.style.transform = `translateZ(0)`;
-  sheet.style.transform = `translateY(${-a * 25 - c * 4}%) scaleX(${1 - b * .74}) scaleY(${1 + b * .02}) rotateY(${-c * 28}deg) rotateX(${c * 10}deg) translateZ(${c * 60}px)`;
+  sheet.style.transform = `translateY(${-a * 25}%) scaleX(${1 - b * .75})`;
   sheet.style.transformOrigin = 'center center';
-  foldProg.style.width = (p * 100) + '%';
-  const k = p < .08 ? 0 : p < .42 ? 1 : p < .78 ? 2 : 3;
+  sheet.style.opacity = 1 - x;
+  { const W = sheet.offsetWidth / 2, H = sheet.offsetHeight / 2, desk = sheet.parentElement;
+    const room = Math.min((desk.clientWidth - 40) / W, (desk.clientHeight - 40) / H);
+    const sc = 1 + (Math.max(1, Math.min(1.7, room)) - 1) * eio(seg(p, .44, .58));
+    zbook.style.width = W + 'px'; zbook.style.height = H + 'px'; zbook.style.opacity = x;
+    zbook.style.transform = `translate(${-75 + 25 * o1}%,-50%) scale(${sc})`;
+    zl1.style.transform = `translateZ(2px) rotateY(${-o1 * 179}deg)`;
+    zl2.style.transform = `translateZ(1px) rotateY(${-o2 * 178}deg)`; }
+  foldProg.style.width = (clamp(p / .86) * 100) + '%';
+  const k = p < .04 ? 0 : p < .25 ? 1 : p < .48 ? 2 : 3;
   steps4.forEach((d, i) => d.classList.toggle('on', i === k));
   // horizontal shorts
   // how it works: the spread finishes itself
@@ -1058,7 +1083,9 @@ new MutationObserver(() => tapeUp(document)).observe(document.getElementById('sh
   }
   tr.innerHTML = cells.join('') + cells.join(''); }
 /* print & fold: the sheet is the Mario example from the shelf */
-{ const u = 'media/SH02_blueprint.webp'; [...$$('#halfT > div'), ...$$('#halfB > div')].forEach((d, i) => { d.style.backgroundImage = `url("${u}")`; d.style.backgroundSize = '400% 200%'; d.style.backgroundPosition = `${(i % 4) * 33.333}% ${Math.floor(i / 4) * 100}%`; }); }
+{ const u = 'media/SH02_blueprint.webp'; [...$$('#halfT > div'), ...$$('#halfB > div')].forEach((d, i) => { d.style.backgroundImage = `url("${u}")`; d.style.backgroundSize = '400% 200%'; d.style.backgroundPosition = `${(i % 4) * 33.333}% ${Math.floor(i / 4) * 100}%`; });
+  const cell = { 5: 0, 4: 1, 3: 2, 2: 3, 6: 4, 7: 5, 8: 6, 1: 7 };
+  $$('#zbook [data-p]').forEach((f) => { const i = cell[f.dataset.p], im = $('i', f); im.style.backgroundImage = `url("${u}")`; im.style.backgroundPosition = `${(i % 4) * 33.333}% ${Math.floor(i / 4) * 100}%`; if (i < 4) im.style.transform = 'rotate(180deg)'; }); }
 /* shorts: sticker buttons play with sound */
 $$('.sbtn').forEach((b) => b.addEventListener('click', () => {
   const v = $('video', b.closest('.short')); if (!v) return;
