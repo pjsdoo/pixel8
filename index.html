@@ -45,7 +45,7 @@ p{margin:0}
 
 /* cursor: pixel arrow + snapping selection box */
 .cur,.sel{position:fixed;left:0;top:0;pointer-events:none;z-index:95}
-.cur{width:18px;height:24px}
+.cur{width:22px;height:34px;filter:drop-shadow(1px 1px 0 rgba(28,27,25,.18))}
 .sel{border:2px solid var(--blue);opacity:0;transition:opacity .2s}
 .sel::before,.sel::after,.sel i::before,.sel i::after{content:"";position:absolute;width:8px;height:8px;background:#fff;border:2px solid var(--blue)}
 .sel::before{left:-5px;top:-5px}.sel::after{right:-5px;top:-5px}.sel i::before{left:-5px;bottom:-5px}.sel i::after{right:-5px;bottom:-5px}
@@ -724,7 +724,7 @@ html{overflow-x:clip}
 
 <div class="loader" id="loader" aria-hidden="true"><div class="box"><div class="lab">PRINTING untitled_folio.p8</div><div class="bar"><i id="lbar"></i></div><div class="lab" id="lpct" style="margin-top:10px">0%</div></div></div>
 
-<svg class="cur" id="cur" viewBox="0 0 9 12" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2H5v-1H4V9H3v1H2v1H1v1H0z" fill="#1C1B19"/><path d="M1 2h1v1h1v1h1v1h1v1h1v1h1v1H4v1h1v2H4V9H3V8H2v1H1z" fill="#fff"/></svg>
+<svg class="cur" id="cur" viewBox="0 0 11 17" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z" fill="#1C1B19"/><path d="M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z" fill="#fff"/></svg>
 <div class="sel" id="sel" aria-hidden="true"><i></i></div>
 
 <nav class="top" id="nav"><div class="wrap">
