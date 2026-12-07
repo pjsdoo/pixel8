@@ -650,6 +650,8 @@ html{overflow-x:clip}
 .bgm input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:14px;background:#fff;border:2px solid var(--ink);border-radius:0;box-shadow:1px 1px 0 var(--ink)}
 .bgm input::-moz-range-thumb{width:8px;height:12px;background:#fff;border:2px solid var(--ink);border-radius:0}
 .bgm.duck .bgm-t{color:var(--blue)}
+.bgm.wait button{animation:bgmp 1.4s ease-in-out infinite}@keyframes bgmp{50%{box-shadow:0 0 0 5px rgba(63,145,246,.28)}}
+@media(max-width:760px){.bgm.wait .bgm-t{display:inline}}
 @media(max-width:760px){.bgm{left:10px;bottom:10px;padding:4px 8px 4px 4px;gap:6px}.bgm input{width:54px}.bgm-t{display:none}}
 @media print{.bgm{display:none!important}}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
@@ -963,7 +965,7 @@ if (fine && !RM) {
 /* background music: seamless loop (intro once, then 31.75s–83.64s forever), ducks while the main film plays */
 { const box = $('#bgm'), btn = $('#bgmBtn'), vol = $('#bgmVol'), tag = $('#bgmT');
   const SRC = 'media/bgm.mp3', LS = 31.75, LE = 31.75 + 2490800 / 48000, START = 0.6;
-  let want = true, level = .35, ducked = false, started = false, ctx = null, gain = null, el = null, raf = 0;
+  let want = true, level = .35, ducked = false, started = false, playing = false, ctx = null, gain = null, el = null, raf = 0;
   try { const st = JSON.parse(localStorage.getItem('p8bgm') || '{}'); if (typeof st.on === 'boolean') want = st.on; if (typeof st.v === 'number') level = st.v; } catch (e) {}
   const save = () => { try { localStorage.setItem('p8bgm', JSON.stringify({ on: want, v: level })); } catch (e) {} };
   const target = () => (want && !ducked ? level : 0);
@@ -971,32 +973,39 @@ if (fine && !RM) {
     const g = target();
     if (gain && ctx) { const now = ctx.currentTime; gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(g, now + t); }
     else if (el) el.volume = g;
-    box.classList.toggle('on', want && started); box.classList.toggle('off', !want); box.classList.toggle('duck', ducked && want);
-    btn.setAttribute('aria-pressed', String(want)); tag.textContent = ducked && want ? 'FILM' : 'BGM';
+    box.classList.toggle('on', want && playing); box.classList.toggle('wait', want && !playing); box.classList.toggle('off', !want); box.classList.toggle('duck', ducked && want);
+    btn.setAttribute('aria-pressed', String(want)); tag.textContent = ducked && want ? 'FILM' : want && !playing ? 'TAP ♪' : 'BGM';
     vol.value = level; vol.style.setProperty('--v', (level * 100) + '%');
   };
   const viaElement = () => { // fallback when the file can't be fetched (e.g. opened from disk)
     el = new Audio(SRC); el.preload = 'auto'; el.volume = 0;
     const tick = () => { if (el.currentTime >= LE - .03) el.currentTime -= (LE - LS); raf = requestAnimationFrame(tick); };
     el.addEventListener('loadedmetadata', () => { el.currentTime = START; }, { once: true });
-    el.play().then(() => { started = true; apply(); tick(); }).catch(() => { el = null; });
+    el.play().then(() => { started = true; playing = true; apply(); tick(); }).catch(() => { started = true; apply(); tick(); });
   };
   const start = async () => {
+    if (ctx) { if (ctx.state !== 'running') { try { await ctx.resume(); } catch (e) {} } playing = ctx.state === 'running'; apply(); return; }
+    if (el) { el.play().then(() => { playing = true; apply(); }).catch(() => {}); return; }
     if (started || !want) return; started = true;
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {} // iPhone: play even with the silent switch on
     try {
       const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
-      if (ctx.state === 'suspended') await ctx.resume();
-      const buf = await ctx.decodeAudioData(await (await fetch(SRC)).arrayBuffer());
+      const resumed = ctx.resume().catch(() => {}); // must be called inside the tap/click itself
+      const data = await (await fetch(SRC)).arrayBuffer();
+      const buf = await new Promise((res, rej) => { const r = ctx.decodeAudioData(data, res, rej); if (r && r.then) r.then(res, rej); });
       const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = LS; src.loopEnd = Math.min(LE, buf.duration);
-      src.connect(gain); src.start(0, START); apply(1.2);
-    } catch (e) { ctx = null; gain = null; started = false; viaElement(); }
+      src.connect(gain); src.start(0, START); await resumed;
+      playing = ctx.state === 'running'; apply(1.2);
+    } catch (e) { ctx = null; gain = null; viaElement(); }
   };
-  const evs = ['pointerdown', 'keydown', 'touchend'];
-  const kick = (e) => { if (e.target && e.target.closest && e.target.closest('#bgm')) return; evs.forEach((t) => removeEventListener(t, kick, true)); if (want) start(); };
+  // tap / click / key anywhere starts the music; keep listening until the browser actually lets it play
+  const evs = ['click', 'touchend', 'keydown', 'pointerup'];
+  const kick = (e) => { if (e.target && e.target.closest && e.target.closest('#bgm')) return; if (!want) return; start(); if (playing) evs.forEach((t) => removeEventListener(t, kick, true)); };
   evs.forEach((t) => addEventListener(t, kick, true));
-  btn.addEventListener('click', (e) => { e.stopPropagation(); evs.forEach((t) => removeEventListener(t, kick, true));
-    if (want && !started) { start(); apply(); return; }
-    want = !want; save(); if (want && !started) start(); if (ctx && want && ctx.state === 'suspended') ctx.resume(); apply(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && ctx && want && ctx.state !== 'running') ctx.resume().catch(() => {}); });
+  btn.addEventListener('click', (e) => { e.stopPropagation();
+    if (want && !playing) { start(); apply(); return; }
+    want = !want; save(); if (want) start(); apply(); });
   vol.addEventListener('input', () => { level = +vol.value; if (level > 0 && !want) { want = true; if (!started) start(); } save(); apply(.08); });
   vol.addEventListener('pointerdown', (e) => e.stopPropagation());
   // duck for the main film only (not the shorts)
