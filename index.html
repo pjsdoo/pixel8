@@ -640,6 +640,18 @@ nav.top .links a.tab{font:700 21px/1 var(--mono);color:var(--ink);text-decoratio
 html{overflow-x:clip}
 /* keep each sentence on one line where there is room */
 @media(min-width:761px){.nowrapl{max-width:none!important;white-space:pre!important}}
+/* background music control */
+.bgm{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;background:rgba(255,254,251,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--ink);border-radius:999px;box-shadow:2px 3px 0 rgba(28,27,25,.85);font:700 10px/1 var(--pixel,var(--mono));letter-spacing:.06em;color:var(--ink)}
+.bgm button{width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;padding:0}
+.bgm button svg{width:15px;height:13px}
+.bgm .x{display:none}.bgm.off .x{display:inline}.bgm.off .w{display:none}.bgm.off button{background:#8C8A84}
+.bgm.on .w{animation:bgmw 1s steps(2) infinite}@keyframes bgmw{50%{opacity:.35}}
+.bgm input{-webkit-appearance:none;appearance:none;width:72px;height:4px;background:linear-gradient(90deg,var(--blue) var(--v,35%),#D6D2C8 var(--v,35%));border-radius:0;outline:0;cursor:pointer}
+.bgm input::-webkit-slider-thumb{-webkit-appearance:none;width:10px;height:14px;background:#fff;border:2px solid var(--ink);border-radius:0;box-shadow:1px 1px 0 var(--ink)}
+.bgm input::-moz-range-thumb{width:8px;height:12px;background:#fff;border:2px solid var(--ink);border-radius:0}
+.bgm.duck .bgm-t{color:var(--blue)}
+@media(max-width:760px){.bgm{left:10px;bottom:10px;padding:4px 8px 4px 4px;gap:6px}.bgm input{width:54px}.bgm-t{display:none}}
+@media print{.bgm{display:none!important}}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
 @media(max-width:760px){
  html,body{overflow-x:clip!important;max-width:100%}
@@ -724,6 +736,7 @@ html{overflow-x:clip}
 
 <div class="loader" id="loader" aria-hidden="true"><div class="box"><div class="lab">PRINTING untitled_folio.p8</div><div class="bar"><i id="lbar"></i></div><div class="lab" id="lpct" style="margin-top:10px">0%</div></div></div>
 
+<div class="bgm" id="bgm" data-snap><button type="button" id="bgmBtn" aria-label="Music on/off" aria-pressed="false"><svg viewBox="0 0 12 10" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 3h2v4H0zM2 3h1v4H2zM3 2h1v6H3zM4 1h1v8H4zM5 0h1v10H5z" fill="currentColor"/><g class="w"><path d="M7 3h1v4H7zM9 1h1v1H9zM10 2h1v6h-1zM9 8h1v1H9z" fill="currentColor"/></g><g class="x"><path d="M7 3h1v1H7zM8 4h1v1H8zM9 5h1v1H9zM10 6h1v1h-1zM10 3h1v1h-1zM9 4h1v1H9zM8 5h1v1H8zM7 6h1v1H7z" fill="currentColor"/></g></svg></button><input type="range" id="bgmVol" min="0" max="1" step="0.01" value="0.35" aria-label="Music volume"><span class="bgm-t" id="bgmT">BGM</span></div>
 <svg class="cur" id="cur" viewBox="0 0 11 17" aria-hidden="true" shape-rendering="crispEdges"><path d="M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z" fill="#1C1B19"/><path d="M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z" fill="#fff"/></svg>
 <div class="sel" id="sel" aria-hidden="true"><i></i></div>
 
@@ -946,6 +959,52 @@ if (fine && !RM) {
   loop();
 } else { cur.remove(); sel.remove(); }
 
+
+/* background music: seamless loop (intro once, then 31.75s–83.64s forever), ducks while the main film plays */
+{ const box = $('#bgm'), btn = $('#bgmBtn'), vol = $('#bgmVol'), tag = $('#bgmT');
+  const SRC = 'media/bgm.mp3', LS = 31.75, LE = 31.75 + 2490800 / 48000, START = 0.6;
+  let want = true, level = .35, ducked = false, started = false, ctx = null, gain = null, el = null, raf = 0;
+  try { const st = JSON.parse(localStorage.getItem('p8bgm') || '{}'); if (typeof st.on === 'boolean') want = st.on; if (typeof st.v === 'number') level = st.v; } catch (e) {}
+  const save = () => { try { localStorage.setItem('p8bgm', JSON.stringify({ on: want, v: level })); } catch (e) {} };
+  const target = () => (want && !ducked ? level : 0);
+  const apply = (t = .35) => {
+    const g = target();
+    if (gain && ctx) { const now = ctx.currentTime; gain.gain.cancelScheduledValues(now); gain.gain.setValueAtTime(gain.gain.value, now); gain.gain.linearRampToValueAtTime(g, now + t); }
+    else if (el) el.volume = g;
+    box.classList.toggle('on', want && started); box.classList.toggle('off', !want); box.classList.toggle('duck', ducked && want);
+    btn.setAttribute('aria-pressed', String(want)); tag.textContent = ducked && want ? 'FILM' : 'BGM';
+    vol.value = level; vol.style.setProperty('--v', (level * 100) + '%');
+  };
+  const viaElement = () => { // fallback when the file can't be fetched (e.g. opened from disk)
+    el = new Audio(SRC); el.preload = 'auto'; el.volume = 0;
+    const tick = () => { if (el.currentTime >= LE - .03) el.currentTime -= (LE - LS); raf = requestAnimationFrame(tick); };
+    el.addEventListener('loadedmetadata', () => { el.currentTime = START; }, { once: true });
+    el.play().then(() => { started = true; apply(); tick(); }).catch(() => { el = null; });
+  };
+  const start = async () => {
+    if (started || !want) return; started = true;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); gain = ctx.createGain(); gain.gain.value = 0; gain.connect(ctx.destination);
+      if (ctx.state === 'suspended') await ctx.resume();
+      const buf = await ctx.decodeAudioData(await (await fetch(SRC)).arrayBuffer());
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.loopStart = LS; src.loopEnd = Math.min(LE, buf.duration);
+      src.connect(gain); src.start(0, START); apply(1.2);
+    } catch (e) { ctx = null; gain = null; started = false; viaElement(); }
+  };
+  const evs = ['pointerdown', 'keydown', 'touchend'];
+  const kick = (e) => { if (e.target && e.target.closest && e.target.closest('#bgm')) return; evs.forEach((t) => removeEventListener(t, kick, true)); if (want) start(); };
+  evs.forEach((t) => addEventListener(t, kick, true));
+  btn.addEventListener('click', (e) => { e.stopPropagation(); evs.forEach((t) => removeEventListener(t, kick, true));
+    if (want && !started) { start(); apply(); return; }
+    want = !want; save(); if (want && !started) start(); if (ctx && want && ctx.state === 'suspended') ctx.resume(); apply(); });
+  vol.addEventListener('input', () => { level = +vol.value; if (level > 0 && !want) { want = true; if (!started) start(); } save(); apply(.08); });
+  vol.addEventListener('pointerdown', (e) => e.stopPropagation());
+  // duck for the main film only (not the shorts)
+  const filmPlaying = () => $$('.film video').some((v) => !v.paused && !v.ended && !v.muted && v.volume > 0);
+  const upd = () => { const d = filmPlaying(); if (d !== ducked) { ducked = d; apply(d ? .25 : 1); } };
+  ['play', 'playing', 'pause', 'ended', 'volumechange'].forEach((t) => document.addEventListener(t, (e) => { if (e.target.closest && e.target.closest('.film')) upd(); }, true));
+  apply(0);
+}
 /* magnetic buttons */
 if (fine && !RM) $$('[data-mag]').forEach((b) => {
   b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .25}px,${(e.clientY - r.top - r.height / 2) * .35}px)`; });
