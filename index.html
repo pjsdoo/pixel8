@@ -662,18 +662,20 @@ html{overflow-x:clip}
 .holdso .hold-up .pola{transform:rotate(-3deg)}
 .holdso .hold-dn .pola{transform:rotate(2.5deg);margin-left:auto}
 @media(max-width:760px){.holdso{width:min(320px,84vw)!important;padding-right:0}}
-/* keep it: zine stored in a game case */
-.keepcase{padding-top:clamp(40px,6vw,90px)!important}
-.keep-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
-.keep-row.r1 .keep-img{grid-column:1 / span 8}.keep-row.r1 .keep-txt{grid-column:9 / span 4}
-.keep-row.r2{margin-top:-70px}.keep-row.r2 .keep-txt{grid-column:2 / span 4;grid-row:1;align-self:end;padding-bottom:30px}.keep-row.r2 .keep-img{grid-column:6 / span 7;grid-row:1;position:relative;z-index:2}
-.keep-img{margin:0;background:#fff;padding:10px;border-radius:6px;box-shadow:0 24px 40px -24px rgba(28,27,25,.5),0 2px 8px rgba(28,27,25,.08)}
-.keep-row.r1 .keep-img{transform:rotate(-1deg)}.keep-row.r2 .keep-img{transform:rotate(1.2deg)}
-.keep-img img{display:block;width:100%;height:auto;border-radius:3px}
-.keep-txt .lab{display:inline-block;font:700 11px/1 var(--px);letter-spacing:.08em;color:#fff;background:var(--blue);padding:6px 8px;margin-bottom:12px}
-.keep-txt h3{font:700 clamp(22px,2.2vw,30px)/1.15 var(--mono);margin:0 0 10px}
-.keep-txt p{white-space:pre-line;font-size:15px;line-height:1.6;color:var(--ink2);margin:0}
-@media(max-width:760px){.keep-row{grid-template-columns:minmax(0,1fr);gap:14px}.keep-row .keep-img,.keep-row .keep-txt{grid-column:1 / -1!important;grid-row:auto!important}.keep-row.r2{margin-top:44px}.keep-row.r2 .keep-txt{order:2;padding-bottom:0}.keep-txt p{white-space:normal}}
+/* keep it: small usage example tucked under Print & fold */
+.keepcase{position:relative;padding:0 0 clamp(40px,6vw,80px);margin-top:-100px;z-index:3}
+.keep-strip{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2vw,28px);padding-right:2%}
+.keep-note{max-width:260px;font:700 15px/1.5 var(--mono);margin:0}
+.keep-note span:not(.lab){display:block;font-weight:400;font-size:13px;color:var(--ink2);margin-top:6px}
+.keep-note .lab{display:inline-block;background:var(--blue);color:#fff;padding:4px 7px;margin-right:6px;font-size:11px}
+.keepcase .pola{margin:0;padding:8px 8px 28px;flex:none}
+.keepcase .pola img:not(.kstk){display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.keepcase figcaption{position:absolute;left:0;right:0;bottom:7px;text-align:center;font:12px var(--px);color:var(--ink2)}
+.keepcase .kp1{width:clamp(220px,22vw,300px);transform:rotate(-3deg)}
+.keepcase .kp2{width:clamp(190px,18vw,250px);transform:rotate(2.5deg);margin-left:-40px;margin-top:50px}
+.keepcase .kstk{position:absolute;width:44px;height:auto;left:-16px;bottom:14px;transform:rotate(-10deg);filter:drop-shadow(1px 2px 0 rgba(28,27,25,.2));z-index:3}
+.keepcase .kstk.s2{right:auto;left:-16px;top:-14px;bottom:auto;transform:rotate(-14deg)}
+@media(max-width:760px){.keepcase{margin-top:-20px}.keep-strip{flex-wrap:wrap;justify-content:center;padding-right:0}.keep-note{max-width:none;flex-basis:100%}.keepcase .kp1{width:58%}.keepcase .kp2{width:46%;margin-left:-18px;margin-top:40px}}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
 @media(max-width:760px){
  html,body{overflow-x:clip!important;max-width:100%}
@@ -856,16 +858,11 @@ held them again?</p><div class="hold-dn"><div class="pola"><span class="tape"></
 </div>
 </div>
 </div></div></section>
-<section class="band keepcase" id="keep"><div class="wrap">
-<div class="keep-row r1"><figure class="keep-img g" style="--dx:-80px;--dy:30px" data-snap><img src="media/K14_case-fit.jpg" alt="A folded mini zine held under the leaflet clips of an open red game case, next to the cartridge" loading="lazy"></figure>
-<div class="keep-txt g" style="--dx:60px;--dy:0px"><span class="lab">Keep it · 01</span><h3>Back in the box.</h3><p class="lines keep">A folded folio is leaflet-sized.
-It slips under the case clips,
-right next to the cartridge.</p></div></div>
-<div class="keep-row r2"><div class="keep-txt g" style="--dx:-60px;--dy:0px"><span class="lab">Keep it · 02</span><h3>A snug fit.</h3><p class="lines keep">One sheet, eight pages, no glue.
-It sits under the clip
-like it came with the game.</p></div>
-<figure class="keep-img g" style="--dx:80px;--dy:30px" data-snap><img src="media/K15_case-clip.jpg" alt="Close-up of the case clip holding the edge of the folded zine" loading="lazy"></figure></div>
-</div></section>
+<section class="keepcase" id="keep"><div class="wrap"><div class="keep-strip">
+<p class="keep-note g" style="--dx:-40px;--dy:0px"><span class="lab">e.g.</span> Keep it in a game case.<br><span>A folded folio is leaflet-sized: it slips under the case clips, right next to the cartridge.</span></p>
+<figure class="pola kp1 g" style="--dx:60px;--dy:20px" data-snap><span class="tape" style="--tp:url(media/tape/tape2.webp)"></span><img src="media/K14_case-fit.jpg" alt="A folded mini zine held under the leaflet clips of an open red game case, next to the cartridge" loading="lazy"><figcaption>back in the box</figcaption><img class="kstk" src="media/stk/heart.webp" alt=""></figure>
+<figure class="pola kp2 g" style="--dx:90px;--dy:40px" data-snap><span class="tape" style="--tp:url(media/tape/tape4.webp)"></span><img src="media/K15_case-clip.jpg" alt="Close-up of the case clip holding the edge of the folded zine" loading="lazy"><figcaption>a snug fit</figcaption><img class="kstk s2" src="media/stk/star.webp" alt=""></figure>
+</div></div></section>
 
 
 
