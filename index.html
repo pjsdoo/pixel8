@@ -676,6 +676,18 @@ html{overflow-x:clip}
 .keepcase .kstk{position:absolute;width:44px;height:auto;left:-16px;bottom:14px;transform:rotate(-10deg);filter:drop-shadow(1px 2px 0 rgba(28,27,25,.2));z-index:3}
 .keepcase .kstk.s2{right:auto;left:-16px;top:-14px;bottom:auto;transform:rotate(-14deg)}
 @media(max-width:760px){.keepcase{margin-top:-20px}.keep-strip{flex-wrap:wrap;justify-content:center;padding-right:0}.keep-note{max-width:none;flex-basis:100%}.keepcase .kp1{width:58%}.keepcase .kp2{width:46%;margin-left:-18px;margin-top:40px}}
+/* fold preview v2: same sequence as Print & fold */
+#fmSheet{width:min(560px,100%);position:relative;transform-style:preserve-3d;animation:none!important}
+.fmv2{position:relative;width:100%;transform-style:preserve-3d}
+.fm-paper{position:relative;width:100%;aspect-ratio:297/210;transform-style:preserve-3d;transform-origin:center center;background:#fff;box-shadow:0 14px 26px -14px rgba(28,27,25,.5)}
+.fm-paper .fm-half{animation:none!important}
+.fm-book{position:absolute;left:50%;top:50%;transform-style:preserve-3d;opacity:0;pointer-events:none}
+.fmv2 .ed-pn{border:1px dashed #C8CBD4!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;padding:5px;gap:3px;cursor:default;overflow:hidden}
+.fmv2 .ed-pn .cap{font-size:8px;min-height:0}.fmv2 .ed-pn .cap.l{font-size:10px}.fmv2 .ed-pn .pl{font-size:7px}.fmv2 .ed-pn .ttl{font-size:8px}
+.fmv2 .ed-pn .im.has::after{display:none}.fmv2 .ed-pn .im.has{transform:none!important;box-shadow:none}
+.fm-book .zf>.ed-pn,.fm-book .zb>.ed-pn{position:absolute;inset:0;border:0!important}
+.fm-book .zf,.fm-book .zb{background:#fff}
+.fmv2 .ed-sticker{display:none}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
 @media(max-width:760px){
  html,body{overflow-x:clip!important;max-width:100%}
@@ -919,7 +931,7 @@ Add stickers. Fold it. Print it.</p></div>
 <p class="lab" style="margin-top:14px">Your screenshots stay in your browser. Nothing is uploaded. Print works when the site runs from your own file or host.</p>
 </div></section>
 
-<div class="fold-modal" id="foldModal" hidden><div class="fm-box win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title"></span><span class="ed-actions"><button class="tbtn" type="button" id="fmReplay">↺ Replay</button><button class="tbtn" type="button" id="fmClose" aria-label="Close fold preview">✕</button></span></div><div class="fm-stage"><div class="fm-sheet" id="fmSheet"></div></div><div class="steps4 fm-steps"><div>01 The flat sheet</div><div>02 Fold it up</div><div>03 A mini zine</div><div>04 Open it again</div></div></div></div>
+<div class="fold-modal" id="foldModal" hidden><div class="fm-box win"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title"></span><span class="ed-actions"><button class="tbtn" type="button" id="fmReplay">↺ Replay</button><button class="tbtn" type="button" id="fmClose" aria-label="Close fold preview">✕</button></span></div><div class="fm-stage"><div class="fm-sheet" id="fmSheet"></div></div><div class="steps4 fm-steps"><div>01 Print on A4</div><div>02 Fold in half</div><div>03 Fold into 8</div><div>04 Open it like a book</div></div></div></div>
 <div id="printSheet" aria-hidden="true"></div>
 <div class="fold-modal" id="bpModal" hidden><div class="fm-box win" style="width:min(1100px,100%)"><div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="win-title" id="bpTitle">blueprint</span><span class="ed-actions"><button class="tbtn" type="button" id="bpClose" aria-label="Close sheet">✕</button></span></div><div style="padding:14px;background:rgba(243,241,236,.7);max-height:80vh;overflow:auto"><img id="bpImg" alt="" style="display:block;width:100%;height:auto;border-radius:6px"></div></div></div>
 
@@ -1492,29 +1504,41 @@ tray.addEventListener('click', (e) => { const b = e.target.closest('button'); if
 /* fold preview + print use a copy of the sheet */
 const copyCells = () => $$('.ed-pn', sheetEl).map((el) => { const c = el.cloneNode(true); c.classList.remove('picked'); $$('[contenteditable]', c).forEach((x) => x.removeAttribute('contenteditable')); return c; });
 const modal = $('#foldModal'), fm = $('#fmSheet'), fmSteps = $$('.fm-steps div');
-let fmT = [];
+let fmT = [], fmRaf = 0;
+/* same sequence as the Print & fold section, with your own pages */
 const playFold = () => {
-  fmT.forEach(clearTimeout); fmT = [];
-  const cells = copyCells();
-  fm.innerHTML = '<div class="fm-grid"></div>'; const g = fm.firstChild;
-  cells.forEach((c, k) => {
-    const top = k < 4, cover = k === 7;
-    const name = cover ? 'show' : top ? 'unX' : 'unY';
-    const fold = cover ? 0 : top ? (3 - k) * .08 : .55 + (k - 4) * .22;
-    const unfold = cover ? 2.1 : top ? 3.15 + k * .07 : 2.3 + (6 - k) * .22;
-    c.style.transformOrigin = cover ? 'center' : top ? 'center bottom' : 'right center';
-    c.style.zIndex = cover ? 4 : top ? 1 : 3;
-    c.style.animation = RM || cover ? 'none' : `${name} .5s cubic-bezier(.25,.8,.25,1) ${fold}s reverse both, ${name} .55s cubic-bezier(.25,.8,.25,1) ${unfold}s normal forwards`;
-    if (top) c.classList.add('flip');
-    g.appendChild(c);
-  });
-  g.classList.remove('zine'); void g.offsetWidth;
-  if (!RM) { fmT.push(setTimeout(() => g.classList.add('zine'), 1300)); fmT.push(setTimeout(() => g.classList.remove('zine'), 2100)); }
-  [0, 500, 1300, 2100].forEach((t, i) => fmT.push(setTimeout(() => fmSteps.forEach((d, j) => d.classList.toggle('on', i === j)), RM ? 0 : t)));
+  fmT.forEach(clearTimeout); fmT = []; cancelAnimationFrame(fmRaf);
+  const cells = copyCells(), byPage = {};
+  cells.forEach((c, d) => { byPage[PAGES[d]] = c; });
+  const pageClone = (n) => { const c = byPage[n].cloneNode(true); return c; };
+  fm.innerHTML = '<div class="fmv2"><div class="fm-paper"><div class="fm-half t"></div><div class="fm-half b"></div></div>' +
+    '<div class="fm-book"><div class="zbase"><div class="zf" data-p="5"></div></div><div class="zleaf l2"><div class="zf" data-p="3"></div><div class="zb" data-p="4"></div></div><div class="zleaf l1"><div class="zf" data-p="1"></div><div class="zb" data-p="2"></div></div></div></div>';
+  const paper = $('.fm-paper', fm), hT = $('.fm-half.t', fm), hB = $('.fm-half.b', fm), book = $('.fm-book', fm), l1 = $('.l1', fm), l2 = $('.l2', fm);
+  cells.forEach((c, d) => (d < 4 ? hT : hB).appendChild(c));
+  $$('.fm-book [data-p]', fm).forEach((f) => f.appendChild(pageClone(+f.dataset.p)));
+  const eio = (t) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const draw = (p) => {
+    const a = eio(seg(p, .04, .22)), b = eio(seg(p, .25, .4)), x = seg(p, .4, .48), o1 = eio(seg(p, .52, .68)), o2 = eio(seg(p, .74, .9));
+    hT.style.transform = `rotateX(${-a * 178}deg)`;
+    paper.style.transform = `translateY(${-a * 25}%) scaleX(${1 - b * .75})`; paper.style.opacity = 1 - x;
+    const W = paper.offsetWidth / 2, H = paper.offsetHeight / 2, st = fm.parentElement;
+    const room = Math.min((st.clientWidth - 40) / W, (st.clientHeight - 40) / H);
+    const sc = 1 + (Math.max(1, Math.min(1.6, room)) - 1) * eio(seg(p, .44, .6));
+    book.style.width = W + 'px'; book.style.height = H + 'px'; book.style.opacity = x;
+    book.style.transform = `translate(${-75 + 25 * o1}%,-50%) scale(${sc})`;
+    l1.style.transform = `rotateY(${-o1 * 180}deg) translateZ(3px)`;
+    l2.style.transform = `rotateY(${-o2 * 180}deg) translateZ(1.5px)`;
+    const k = p < .04 ? 0 : p < .25 ? 1 : p < .48 ? 2 : 3;
+    fmSteps.forEach((dv, j) => dv.classList.toggle('on', j === k));
+  };
+  if (RM) { draw(1); return; }
+  const T = 6500; let t0 = 0;
+  const tick = (now) => { if (!t0) t0 = now; const p = Math.min(1, (now - t0) / T); draw(p); if (p < 1) fmRaf = requestAnimationFrame(tick); };
+  draw(0); fmRaf = requestAnimationFrame(tick);
 };
 $('#edFold').addEventListener('click', () => { modal.hidden = false; playFold(); $('#fmClose').focus(); });
 $('#fmReplay').addEventListener('click', playFold);
-const closeFm = () => { modal.hidden = true; fmT.forEach(clearTimeout); $('#edFold').focus(); };
+const closeFm = () => { modal.hidden = true; fmT.forEach(clearTimeout); cancelAnimationFrame(fmRaf); $('#edFold').focus(); };
 $('#fmClose').addEventListener('click', closeFm);
 modal.addEventListener('click', (e) => { if (e.target === modal) closeFm(); });
 modal.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeFm(); });
