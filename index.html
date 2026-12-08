@@ -641,7 +641,7 @@ html{overflow-x:clip}
 /* keep each sentence on one line where there is room */
 @media(min-width:761px){.nowrapl{max-width:none!important;white-space:pre!important}}
 /* background music control */
-.bgm{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;background:rgba(255,254,251,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--ink);border-radius:999px;box-shadow:2px 3px 0 rgba(28,27,25,.85);font:700 10px/1 var(--pixel,var(--mono));letter-spacing:.06em;color:var(--ink)}
+.bgm{position:fixed;left:16px;bottom:16px;z-index:90;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;background:rgba(255,254,251,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid var(--ink);border-radius:999px;box-shadow:2px 3px 0 rgba(28,27,25,.85);font:700 10px/1 var(--px);letter-spacing:.06em;color:var(--ink)}
 .bgm button{width:26px;height:26px;display:grid;place-items:center;border:0;border-radius:50%;background:var(--blue);color:#fff;cursor:pointer;padding:0}
 .bgm button svg{width:15px;height:13px}
 .bgm .x{display:none}.bgm.off .x{display:inline}.bgm.off .w{display:none}.bgm.off button{background:#8C8A84}
@@ -662,6 +662,18 @@ html{overflow-x:clip}
 .holdso .hold-up .pola{transform:rotate(-3deg)}
 .holdso .hold-dn .pola{transform:rotate(2.5deg);margin-left:auto}
 @media(max-width:760px){.holdso{width:min(320px,84vw)!important;padding-right:0}}
+/* keep it: zine stored in a game case */
+.keepcase{padding-top:clamp(40px,6vw,90px)!important}
+.keep-row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.keep-row.r1 .keep-img{grid-column:1 / span 8}.keep-row.r1 .keep-txt{grid-column:9 / span 4}
+.keep-row.r2{margin-top:-70px}.keep-row.r2 .keep-txt{grid-column:2 / span 4;grid-row:1;align-self:end;padding-bottom:30px}.keep-row.r2 .keep-img{grid-column:6 / span 7;grid-row:1;position:relative;z-index:2}
+.keep-img{margin:0;background:#fff;padding:10px;border-radius:6px;box-shadow:0 24px 40px -24px rgba(28,27,25,.5),0 2px 8px rgba(28,27,25,.08)}
+.keep-row.r1 .keep-img{transform:rotate(-1deg)}.keep-row.r2 .keep-img{transform:rotate(1.2deg)}
+.keep-img img{display:block;width:100%;height:auto;border-radius:3px}
+.keep-txt .lab{display:inline-block;font:700 11px/1 var(--px);letter-spacing:.08em;color:#fff;background:var(--blue);padding:6px 8px;margin-bottom:12px}
+.keep-txt h3{font:700 clamp(22px,2.2vw,30px)/1.15 var(--mono);margin:0 0 10px}
+.keep-txt p{white-space:pre-line;font-size:15px;line-height:1.6;color:var(--ink2);margin:0}
+@media(max-width:760px){.keep-row{grid-template-columns:minmax(0,1fr);gap:14px}.keep-row .keep-img,.keep-row .keep-txt{grid-column:1 / -1!important;grid-row:auto!important}.keep-row.r2{margin-top:44px}.keep-row.r2 .keep-txt{order:2;padding-bottom:0}.keep-txt p{white-space:normal}}
 /* ===== mobile only (≤760px) — desktop untouched ===== */
 @media(max-width:760px){
  html,body{overflow-x:clip!important;max-width:100%}
@@ -844,6 +856,16 @@ held them again?</p><div class="hold-dn"><div class="pola"><span class="tape"></
 </div>
 </div>
 </div></div></section>
+<section class="band keepcase" id="keep"><div class="wrap">
+<div class="keep-row r1"><figure class="keep-img g" style="--dx:-80px;--dy:30px" data-snap><img src="media/K14_case-fit.jpg" alt="A folded mini zine held under the leaflet clips of an open red game case, next to the cartridge" loading="lazy"></figure>
+<div class="keep-txt g" style="--dx:60px;--dy:0px"><span class="lab">Keep it · 01</span><h3>Back in the box.</h3><p class="lines keep">A folded folio is leaflet-sized.
+It slips under the case clips,
+right next to the cartridge.</p></div></div>
+<div class="keep-row r2"><div class="keep-txt g" style="--dx:-60px;--dy:0px"><span class="lab">Keep it · 02</span><h3>A snug fit.</h3><p class="lines keep">One sheet, eight pages, no glue.
+It sits under the clip
+like it came with the game.</p></div>
+<figure class="keep-img g" style="--dx:80px;--dy:30px" data-snap><img src="media/K15_case-clip.jpg" alt="Close-up of the case clip holding the edge of the folded zine" loading="lazy"></figure></div>
+</div></section>
 
 
 
