@@ -679,7 +679,9 @@ html{overflow-x:clip}
 /* fold preview v2: same sequence as Print & fold */
 #fmSheet{width:min(560px,100%);position:relative;transform-style:preserve-3d;animation:none!important}
 .fmv2{position:relative;width:100%;transform-style:preserve-3d}
-.fm-paper{position:relative;width:100%;aspect-ratio:297/210;transform-style:preserve-3d;transform-origin:center center;background:#fff;box-shadow:0 14px 26px -14px rgba(28,27,25,.5)}
+.fm-paper{position:relative;width:100%;aspect-ratio:297/210;transform-style:preserve-3d;transform-origin:center center}
+.fm-paper .fm-half.b{box-shadow:0 14px 26px -14px rgba(28,27,25,.5)}
+.fm-paper .fm-half{background:#fff}
 .fm-paper .fm-half{animation:none!important}
 .fm-book{position:absolute;left:50%;top:50%;transform-style:preserve-3d;opacity:0;pointer-events:none}
 .fmv2 .ed-pn{border:1px dashed #C8CBD4!important;border-radius:0!important;background:#fff!important;box-shadow:none!important;padding:5px;gap:3px;cursor:default;overflow:hidden}
@@ -1518,7 +1520,7 @@ const playFold = () => {
   $$('.fm-book [data-p]', fm).forEach((f) => f.appendChild(pageClone(+f.dataset.p)));
   const eio = (t) => (t < .5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
   const draw = (p) => {
-    const a = eio(seg(p, .04, .22)), b = eio(seg(p, .25, .4)), x = seg(p, .4, .48), o1 = eio(seg(p, .52, .68)), o2 = eio(seg(p, .74, .9));
+    const a = eio(seg(p, .04, .22)), b = eio(seg(p, .25, .4)), x = seg(p, .41, .44), o1 = eio(seg(p, .52, .68)), o2 = eio(seg(p, .74, .9));
     hT.style.transform = `rotateX(${-a * 178}deg)`;
     paper.style.transform = `translateY(${-a * 25}%) scaleX(${1 - b * .75})`; paper.style.opacity = 1 - x;
     const W = paper.offsetWidth / 2, H = paper.offsetHeight / 2, st = fm.parentElement;
